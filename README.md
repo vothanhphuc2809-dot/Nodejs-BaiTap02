@@ -1,17 +1,76 @@
-1. Mục tiêu bài tậpTìm hiểu cách khởi tạo và cấu hình môi trường làm việc với Node.js.   Cài đặt và sử dụng thư viện mongodb trong môi trường Visual Studio Code.   Xây dựng đoạn mã JavaScript để kết nối ứng dụng Node.js với cơ sở dữ liệu MongoDB cục bộ (Localhost).2. Các bước thực hiệnBước 1: Khởi tạo thư mục dự án (BAI2/MGDB) trên Visual Studio Code.
-2.  Bước 2: Cài đặt gói thư viện quản lý kết nối cơ sở dữ liệu thông qua npm với lệnh:Bashnpm install mongodb
-Bước 3: Tạo tập tin create_mongodb.js và cấu hình đoạn mã kết nối sử dụng MongoClient:   JavaScriptconst MongoClient = require('mongodb').MongoClient;
-const uri = "mongodb://localhost:27017/mydb";
-const client = new MongoClient(uri);
+Node.js HTTP Server
 
-async function connectToMongoDB() {  
-  try {    
-    await client.connect();    
-    console.log("Connected to MongoDB");  
-  } catch (error) {    
-    console.error("Error connecting to MongoDB:", error);  
-  }
-}
+1. Giới thiệu
+- Dự án xây dựng một HTTP Server bằng Node.js thuần, không sử dụng framework hay thư viện bên ngoài.
 
-connectToMongoDB();
-3. Cơ chế hoạt động của chương trìnhKhai báo thư viện và đường dẫn (URI): Chương trình nạp thư viện mongodb và định nghĩa chuỗi kết nối (uri) trỏ đến MongoDB Server đang chạy trên máy cục bộ ở cổng mặc định 27017 với tên cơ sở dữ liệu là mydb.Khởi tạo Client: Tạo một đối tượng MongoClient mới dựa trên chuỗi kết nối đã cung cấp.Hàm kết nối bất đồng bộ (async/await):Sử dụng hàm client.connect() để thiết lập kết nối tới cơ sở dữ liệu MongoDB. Do thao tác kết nối cơ sở dữ liệu mất thời gian (bất đồng bộ), từ khóa await được sử dụng để chờ cho đến khi kết nối hoàn tất.Cấu trúc try...catch giúp bắt lỗi trong trường hợp máy chủ MongoDB chưa được bật hoặc có sự cố về đường truyền, tránh làm sập ứng dụng.Thực thi: Khi gọi hàm connectToMongoDB(), nếu thành công, chương trình sẽ in thông báo Connected to MongoDB ra màn hình Terminal.
+- Server có nhiệm vụ lắng nghe tại địa chỉ localhost:3000 và trả về một trang HTML hiển thị thông tin tên sinh viên khi người dùng truy cập.
+
+2. Yêu cầu
+Sử dụng Node.js thuần.
+Tạo HTTP Server bằng module http có sẵn của Node.js.
+Server chạy tại cổng 3000.
+Khi truy cập http://localhost:3000, hiển thị trang HTML chứa tên sinh viên.
+Đẩy mã nguồn dự án lên GitHub.
+
+4. Cấu trúc dự án
+text
+nodejs-http-server/
+├── server.js
+└── README.md
+
+5. Hướng dẫn cài đặt và chạy
+
+Bước 1: Cài đặt Node.js
+
+Tải và cài đặt Node.js tại: https://nodejs.org/
+
+Bước 2: Clone dự án
+
+bash
+git clone <link-github-cua-ban>
+
+
+Bước 3: Di chuyển vào thư mục dự án
+
+bash
+cd nodejs-http-server
+
+
+Bước 4: Khởi chạy HTTP Server
+
+bash
+node server.js
+
+
+Bước 5: Truy cập trình duyệt
+
+Mở đường dẫn:
+
+http://localhost:3000
+
+5. Kết quả
+
+Khi truy cập http://localhost:3000, trình duyệt sẽ hiển thị trang HTML với nội dung:
+
+Tên sinh viên: [Nhập tên sinh viên]
+Thông báo: HTTP Server đang hoạt động thành công.
+6. Công nghệ sử dụng
+Node.js: Môi trường chạy JavaScript phía máy chủ.
+HTTP Module: Module có sẵn của Node.js dùng để tạo HTTP Server.
+HTML: Ngôn ngữ đánh dấu dùng để hiển thị nội dung trang web.
+Git & GitHub: Quản lý và lưu trữ mã nguồn.
+7. Đẩy mã nguồn lên GitHub
+
+Thực hiện các lệnh sau trong thư mục dự án:
+
+bash
+git init
+git add .
+git commit -m "Create Node.js HTTP Server"
+git branch -M main
+git remote add origin <link-repository-github>
+git push -u origin main
+
+8. Kết luận
+
+Đã xây dựng HTTP Server bằng Node.js thuần, sử dụng module http để xử lý yêu cầu từ trình duyệt. Server hoạt động tại localhost:3000 và trả về trang HTML hiển thị tên sinh viên theo yêu cầu bài tập.
